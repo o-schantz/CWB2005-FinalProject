@@ -1,0 +1,298 @@
+<!doctype html>
+<html>
+    <head>
+        <title>CMOS Bibbler Landing Page</title>
+        <link rel="stylesheet" href="/styles/styles.css">
+        <meta charset="UTF-8">
+    </head>
+
+    <body>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="/script/script.js"></script>
+
+        <!--Navigation menu to include on all pages-->
+        <nav>
+            <ul>
+                <li>
+                    <a href="/index.html">Home</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+        <!--Source type menu-->
+            <!--input fields are conditional from selection-->
+            <div class="upper">
+                <div class="selectionArea">
+                    <br>
+                    <div class="styleOptions">
+                        <button type="button" class="styleBtn" id="aD">Author-date</button>
+                        <button type="button" class="styleBtn" id="nB">Notes and bibliography</button>
+                    </div>
+                    
+                    <br>
+
+                    <div id="styleOutput">
+                        <!---content added from JS-->
+                    </div>
+
+                    <div class="typeOptions" data-target=".citInputContainer">
+                            Select source type: <select name="type" id="typeSelect">
+                                <option value="book" class="type" data-for="bookForm">Book</option>
+                                <option value="ebook" class="type" data-for="eBookForm">eBook</option>
+                                <option value="chapter" class="type" data-for="chapForm">Chapter or part of edited book</option>
+                                <option value="bookTr" class="type" data-for="transBook">Translated book</option>
+                                <option value="jArt" class="type" data-for="jArt">Journal article</option>
+                                <option value="art" class="type" data-for="art" >News or magazine article</option>
+                                <option value="web" class="type" data-for="web">Web page</option>
+                            </select>
+                        <br><br>
+                    </div>
+                 </div>
+            <!--end of div class="upper" for css styling-->
+            </div>
+        
+        <!--Output area-->
+        <div class="mid">
+            <div id="citDisplay"> 
+                <p>Citation will be displayed here</p>
+            </div>
+        <!--end of class "mid" for css styling-->
+        </div>
+       
+        <!--Input area-->
+        <div class="lower">
+            <div class="formInstructions">
+                <p>Enter your citation's information.</p>
+            </div>
+
+            <div id="citInputContainer">
+                <!--Book form-->
+                <form id="bookForm" class="citForm" action="" method="get" name="bookForm">
+                    <label for="aName" id="aNameLabel">Author name</label>
+                    <input type="text" id="aName" name="aName" class="req">
+                    <small>Separate multiple authors with commas</small>
+                    <br>
+
+                    <label for="bTitle" id="bTitleLabel">Book title</label>
+                    <input type="text" id="bTitle" name="bTitle" class="req">
+                    <br>
+
+                    <label for="pubName" id="pubNameLabel">Publisher</label>
+                    <input type="text" id="pubName" name="pubName" class="req">
+                    <br>
+
+                    <label for="pubDate" id="pubDateLabel">Publication date</label>
+                    <input type="text" id="pubDate" name="pubDate">
+                    <br>
+
+                    <label for="pgNum" id="pgNumLabel">Page number</label>
+                    <input type="text" id="pgNum" name="pgNum">
+                    <br>
+
+                    <input type="submit" class="citSubmit" value="Create citation">
+                </form>
+
+                <!--eBook form-->
+                <form id="eBookForm" class="citForm" action="" method="get" name="eBookForm">
+                    <label for="aName" id="aNameLabel">Author name</label>
+                    <input type="text" id="aName" name="aName" class="req">
+                    <small>Separate multiple authors with commas</small>
+                    <br>
+
+                    <label for="bTitle" id="bTitleLabel">Book title</label>
+                    <input type="text" id="bTitle" name="bTitle" class="req">
+                    <br>
+
+                    <label for="pubName" id="pubNameLabel">Publisher</label>
+                    <input type="text" id="pubName" name="pubName" class="req">
+                    <br>
+
+                    <label for="pubDate" id="pubDateLabel">Publication date</label>
+                    <input type="text" id="pubDate" name="pubDate">
+                    <br>
+
+                    <label for="URL" id="urlLabel">URL</label>
+                    <input type="text" id="URL" name="URL" class="req">
+                    <br>
+
+                    <label for="edition" id="editionLabel">Edition</label>
+                    <input type="text" id="edition" name="edition">
+                    <br>
+                    
+                    <label for="pgNum" id="pgNumLabel">Page number</label>
+                    <input type="text" id="pgNum" name="pgNum">
+                    <br>
+
+                    <input type="submit" class="citSubmit" value="Create citation">
+                </form>
+
+                <!--Chapter/section form-->
+                <form id="chapForm" class="citForm" action="" method="get" name="chapForm">
+                    <label for="aName" id="aNameLabel">Author name</label>
+                    <input type="text" id="aName" name="aName" class="req">
+                    <small>Separate multiple authors with commas</small>
+                    <br>
+
+                    <label for="transEd" id="transEdLabel">Translator or editor name</label>
+                    <input type="text" id="transEd" name="transEd" class="req">
+                    <br>
+
+                    <label for="chapter" id="chapter">Chapter or section title</label>
+                    <input type="text" id="chapter" name="chapter" class="req">
+
+                    <label for="bTitle" id="bTitleLabel">Book or container title</label>
+                    <input type="text" id="bTitle" name="bTitle" class="req">
+                    <br>
+
+                    <label for="pubName" id="pubNameLabel">Publisher</label>
+                    <input type="text" id="pubName" name="pubName">
+                    <br>
+
+                    <label for="pubDate" id="pubDateLabel">Publication date</label>
+                    <input type="text" id="pubDate" name="pubDate">
+                    <br>
+                    
+                    <label for="pgNum" id="pgNumLabel">Page number</label>
+                    <input type="text" id="pgNum" name="pgNum">
+                    <br>
+
+                    <input type="submit" class="citSubmit" value="Create citation">
+                </form>
+
+                <!--Translated book form-->
+                <form id="transBook" class="citForm" action="" method="get" name="transBook">
+                    <label for="aName" id="aNameLabel">Author name</label>
+                    <input type="text" id="aName" name="aName" class="req">
+                    <small>Separate multiple authors with commas</small>
+                    <br>
+
+                    <label for="transEd" id="transEdLabel">Translator or editor name</label>
+                    <input type="text" id="transEd" name="transEd" class="req">
+                    <br>
+
+                    <label for="bTitle" id="bTitleLabel">Book title</label>
+                    <input type="text" id="bTitle" name="bTitle" class="req">
+                    <br>
+
+                    <label for="pubName" id="pubNameLabel">Publisher</label>
+                    <input type="text" id="pubName" name="pubName" class="req">
+                    <br>
+
+                    <label for="pubDate" id="pubDateLabel">Publication date</label>
+                    <input type="text" id="pubDate" name="pubDate">
+                    <br>
+
+                    <label for="pgNum" id="pgNumLabel">Page number</label>
+                    <input type="text" id="pgNum" name="pgNum">
+                    <br>
+
+                    <input type="submit" class="citSubmit" value="Create citation">
+                </form>
+
+                <!--Journal article form-->
+                <form id="jArt" class="citForm" action="" method="get" name="jArt">
+                    <label for="aName" id="aNameLabel">Author name</label>
+                    <input type="text" id="aName" name="aName" class="req">
+                    <small>Separate multiple authors with commas</small>
+                    <br>
+
+                    <label for="aTitle" id="aTitleLabel">Article title</label>
+                    <input type="text" id="aTitle" name="aTitle" class="req">
+                    <br>
+
+                    <label for="jTitle" id="jTitleLabel">Journal name</label>
+                    <input type="text" id="jTitle" name="jTitle" class="req">
+                    <br>
+
+                    <label for="edition" id="editionLabel">Edition</label>
+                    <input type="text" id="edition" name="edition">
+                    <br>
+
+                    <label for="volume" id="volumeLabel">Volume</label>
+                    <input type="text" id="volume" name="volume">
+                    <br>
+
+                    <label for="pubDate" id="pubDateLabel">Publication date</label>
+                    <input type="text" id="pubDate" name="pubDate">
+                    <br>
+
+                    <label for="DOI" id="doiLabel">DOI</label>
+                    <input type="text" id="DOI" name="DOI" class="req">
+                    <br>
+
+                    <label for="pgNum" id="pgNumLabel">Page number</label>
+                    <input type="text" id="pgNum" name="pgNum" class="req">
+                    <br>
+
+                    <input type="submit" class="citSubmit" value="Create citation">
+                </form>
+
+                <!--Article/news form-->
+                <form id="art" class="citForm" action="" method="get" name="art">
+                    <label for="aName" id="aNameLabel">Author name</label>
+                    <input type="text" id="aName" name="aName">
+                    <br>
+
+                    <label for="aTitle" id="aTitleLabel">Article title</label>
+                    <input type="text" id="aTitle" name="aTitle">
+                    <br>
+
+                    <label for="magTitle" id="magTitleLabel">Magazine or news source</label>
+                    <input type="text" id="magTitle" name="magTitle">
+                    <br>
+
+                    <label for="pubName" id="pubNameLabel">Publisher</label>
+                    <input type="text" id="pubName" name="pubName">
+                    <br>
+
+                    <label for="pubDate" id="pubDateLabel">Publication date</label>
+                    <input type="text" id="pubDate" name="pubDate">
+                    <br>
+
+                    <label for="URL" id="urlLabel">URL</label>
+                    <input type="text" id="URL" name="URL">
+                    <br>
+
+                    <input type="submit" class="citSubmit" value="Create citation">
+                </form>
+
+                <!--Web page form-->
+                <form id="web" class="citForm" action="" method="get" name="web">
+                    <label for="aName" id="aNameLabel">Author name</label>
+                    <input type="text" id="aName" name="aName">
+                    <small>Separate multiple authors with commas</small>
+                    <br>
+
+                    <label for="aTitle" id="aTitleLabel">Article or page title</label>
+                    <input type="text" id="aTitle" name="aTitle">
+                    <br>
+
+                    <label for="pubName" id="pubNameLabel">Publisher</label>
+                    <input type="text" id="pubName" name="pubName">
+                    <br>
+
+                    <label for="pubDate" id="pubDateLabel">Publication or access date</label>
+                    <input type="text" id="pubDate" name="pubDate">
+                    <br>
+
+                    <label for="URL" id="urlLabel">URL</label>
+                    <input type="text" id="URL" name="URL">
+                    <br>
+
+                    <input type="submit" class="citSubmit" value="Create citation">
+                </form>
+
+            </div>
+
+        <!--end of class="lower" for css styling-->
+        </div>
+        
+    
+
+
+        </main>
+
+
+    </body>
+</html>

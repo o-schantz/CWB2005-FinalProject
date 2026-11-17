@@ -1,0 +1,24 @@
+/* test css connection */
+
+.upper {
+    border: 3px solid;
+    text-align: center;
+}
+
+.mid {
+    border: 3px solid;
+    text-align: center;
+}
+
+.lower {
+    border: 3px solid;
+    text-align: center;
+}
+
+#selectionArea {
+    background-color:blueviolet;
+}
+
+.citForm {
+    display: none;
+}
