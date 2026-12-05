@@ -1,4 +1,4 @@
-Updated: 12 October 2026
+Updated: 
 # Project Title
 Course project for CWB2005X00 Client-Side Scripting <br>
 Bibber: Chicago Manual of Style citation generator
