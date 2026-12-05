@@ -47,11 +47,11 @@ function () {
 var citFormat;
 
 //Access buttons
-var authorDateBtn = document.getElementById("aD");
+//var authorDateBtn = document.getElementById("aD"); //final project scope trim
 var notesBibBtn = document.getElementById("nB");
 
 //Assign style format based on button selection
-function changeFormat(event){
+/* function changeFormat(event){
     var target = event.target;
     if (target.id === 'aD'){
         document.getElementById("styleOutput").innerHTML = "Style has been changed to author-date";
@@ -61,10 +61,11 @@ function changeFormat(event){
         citFormat === "notesBib";
     }
 }
+
 //Change style format and display message on button click
 authorDateBtn.addEventListener("click", changeFormat);
 notesBibBtn.addEventListener("click", changeFormat);
-
+*/
 
 //Ver.3 Form Display and Submission Structure
 var $selector = $('#typeSelect');
