@@ -1,6 +1,6 @@
 Updated: 12 October 2026
 # Project Title
-Midterm project for CWB2005X00 Client-Side Scripting <br>
+Course project for CWB2005X00 Client-Side Scripting <br>
 Bibber: Chicago Manual of Style citation generator
 
 # Project Description
