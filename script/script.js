@@ -63,8 +63,8 @@ var notesBibBtn = document.getElementById("nB");
 }
 
 //Change style format and display message on button click
-authorDateBtn.addEventListener("click", changeFormat);
-notesBibBtn.addEventListener("click", changeFormat);
+//authorDateBtn.addEventListener("click", changeFormat);
+//notesBibBtn.addEventListener("click", changeFormat);
 */
 
 //Ver.3 Form Display and Submission Structure
