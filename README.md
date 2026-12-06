@@ -11,22 +11,24 @@ Bibber is intended to be a citation generator for Chicago Manual of Style author
 + Cascading Style Sheets (CSS)
 + JavaScript
 + jQuery: Utilized through Content Delivery Network link in HTML body
++ Node.js: JavaScript runtime environment
++ TypeScript: superset of JavaScript that add static typing and additional type annotations to JavaScript
++ Scholar Sidekick: Citation formatter API that converts resource identifers to a citation. No key required
 
 # Requirements and Usage
 Bibber requires a server that supports the HTTP request method. <br>
-Bibber has been tested on a localhost server using the [Simple Web Server](https://simplewebserver.org/). <br>
+Bibber has been tested on a localhost server using the [Simple Web Server](https://simplewebserver.org/) and GitHub Pages. <br>
 
 # Refinement
 Bibber is currently not fully functional. The necessary additions are:
-+ Format conditions: The selected format (author-date or notes and bibliography) is stored from buttons, but no action is taken based on stored value. The notes and bibliography selection needs to trigger an additional formatting process for the notes citations.
++ Format conditions: Buttons to store the selected format (author-date or notes and bibliography) is currently removed for project scope. In previous implementations, no action is taken based on stored value from buttons. The notes and bibliography selection needs to trigger an additional formatting process for the notes citations.
 + Validation: Current checkForm function in script.js is not functional. Validation and error handling needs a different approach
 + Formatting: User input is not processed for formatting
 + Display: user input is currently stored but not relayed to the user
-+ Styling: Add to CSS for more pleasant user interface
-+ Hosting and version control: Bibber's versions are currently stored as folders duplicated at various stages of work due to a Github access issue. When the issue is resolved, version history will be represented in Git and Github.
++ Styling: Add to more CSS for more pleasant user interface
 
 # Documentation
-+ Task board: [Jira board](https://schantz-cwb2005-2026.atlassian.net/jira/software/projects/KAN/boards/2?filter=&groupBy=none&atlOrigin=eyJpIjoiYWRhOTBmMWMyNjhmNGJhMTkyNWY2OTE0ZWE4ZDE0NzQiLCJwIjoiaiJ9)
++ Task board: [Jira board](      )
 + Development notes: [Miro board](https://miro.com/app/live-embed/uXjVEcLIueY=/?embedMode=view_only_without_ui&moveToViewport=-13935%2C-10383%2C23202%2C13418&embedId=488688253188)
-+ Project spec: [Google Doc - Project spec](https://docs.google.com/document/d/1RMM4-qb4JgzYpeRk31vehkIzj3413jHF-AtPoEQI9U8/edit?usp=sharing)
++ Project spec: [Google Doc - Project spec]( )
 + See References page linked on index.html for referenced guides and forums
