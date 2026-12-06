@@ -1,7 +1,3 @@
-// Test format
-// const exampleInput = 'input';
-// console.log(`"${exampleInput}" becomes "${functionTitle(exampleInput)}"`);
-
 // Input Formatting Functions
 // Trim
 function trimStartEnd(str) {
@@ -39,6 +35,7 @@ function parenWrap(str) {
 $(document).ready( 
 function () { 
 
+// STEP 1: Intake user selection for citation type
 //Selection Processing
 
 //Ver.3 Form Display and Submission Structure
@@ -52,27 +49,29 @@ $selector.change(function() {
     $('#' + toEnable).css('display', 'block'); //concat output of toEnable as id name to display -- data-for should match form id
 }).change();
 
+// STEP 2: Accept user input from form 
+
 //Form submission storage and interpretation
 //Apply submission event to all forms with shared class citForm
+
+//Variable storing each form through its overall form container class
 var $forms = $('.citForm');
 
 
-const eval = [];
-$forms.each(function(){ //For each element in forms (class selector citForm)
-    $(this).on('submit', function(e) { //on form submission
-        e.preventDefault(); //prevent default form action
-        //alert("form submitted");
+//Check required fields
+function checkForm(form){
+    var emptyError = "Please fill out all required fields";
+    var $requiredFields = $('.req').val();
+    //console.log($requiredFields);
+    if ($requiredFields == ''){
+        alert (emptyError);
+    };
+};
 
-        var citData = new FormData(this); //Create object to store form input'
+// Call checkForm in HTML when the form is submitted
 
-         const $requiredFields = $('.req').text();
-         //console.log($requiredFields);
-
-        //Check if citation already exists. If not, add to storage array
-        checkArrayToAdd(eval,citData);
-        //console.log(eval);
-    });
-});
+// Var that stores user input data does not 
+var eval = [];
 
 //Check if the added citation already exists in the storage array
 function checkArrayToAdd(array, item){
@@ -84,15 +83,46 @@ function checkArrayToAdd(array, item){
     //};
 };
 
-//Check required fields
-function checkForm(form){
-    var emptyError = "Please fill out all required fields";
-    var $requiredFields = $('.req').val();
-    //console.log($requiredFields);
-    if ($requiredFields === ''){
-        alert (emptyError);
-    };
+$forms.each(function(){ //For each element in forms (class selector citForm)
+    $(this).on('submit', function(e) { //on form submission
+        e.preventDefault(); //prevent default form action
+        //alert("form submitted");
+
+        var citData = new FormData(this); //Create object to store form input
+
+         const $requiredFields = $('.req').text();
+         //console.log($requiredFields);
+
+        //Check if citation already exists. If not, add to storage array
+        checkArrayToAdd(eval,citData);
+        //console.log(eval);
+    });
+});
+
+// STEP 3: Read through user submitted content
+// Await user submit button press
+
+function readFormInput(array) {
+    $forms.each(function() { //For each form in citForms,
+        $aName = $(this).find('[name=aName]').val();
+        $bTitle = $(this).find('[name=bTitle]').val();
+        $pubName = $(this).find('[name=pubName]').val();
+        $pubDate = $(this).find('[name=pubDate]').val();
+        $pgNum = $(this).find('[name=pgNum]').val();
+        $URL = $(this).find('[name=URL]').val();
+        $editon = $(this).find('[name=edition]').val();
+        $transEd = $(this).find('[name=transEd]').val();
+        $chapter = $(this).find('[name=chapter]').val();
+        $aTitle = $(this).find('[name=aTitle]').val();
+        $jTitle = $(this).find('[name=jTitle]').val();
+        $DOI = $(this).find('[name=DOI]').val();
+        $magTitle = $(this).find('[name=magTitle]').val();
+        console.log($aName);
+    });
 };
+
+//
+readFormInput(eval);
 
 
 //From citData object, interpret value, format value, and return generated cit.
