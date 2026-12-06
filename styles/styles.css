@@ -22,3 +22,43 @@
 .citForm {
     display: none;
 }
+
+.nBtable {
+    display: flex;
+    justify-content: center;
+}
+
+.nBtable table, th, td {
+    border: 2px solid;
+}
+
+.nBtable table {
+    border-collapse: collapse;
+    margin: 1%;
+}
+
+.nBtable th, td {
+    padding: 5%;
+}
+
+#citInputContainer {
+    border: 2px solid;
+    display: grid;
+    line-height: 2rem;
+    grid-template-areas: label input;
+}
+
+/* Each form inside the container should have the label
+placed to the left of the input 
+and the input spanning most of the container area */
+#citInputContainer form label {
+    border: 2px solid;
+    width: 15%;
+    grid-area: label;
+}
+
+#citInputContainer form input {
+    border: 2px solid;
+    width: 80%;
+    grid-area: input;
+}
