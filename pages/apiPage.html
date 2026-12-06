@@ -25,7 +25,12 @@
         <h1>Generate a Citation from a Source Identifer</h1>
         <h2>This citation generator supports DOI, PubMed ID, PMCID, ISBN, ISSN, arXiv ID, or ADS bibcode through the Scholar Sidekick API</h2>
       
-
+        <div id="idInputContainer">
+            <form>
+                <label for="id" id="idLabel">Enter your resource identifier here:</label>
+                <input type="text" name="id" id="idInput">
+            </form>
+        </div>
 
 
 
@@ -45,4 +50,5 @@
     </body>
     <!--Place scripts here-->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../scripts/apiPage.js"></script>
 </html>
