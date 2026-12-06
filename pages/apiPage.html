@@ -25,13 +25,19 @@
         <h1>Generate a Citation from a Source Identifer</h1>
         <h2>This citation generator supports DOI, PubMed ID, PMCID, ISBN, ISSN, arXiv ID, or ADS bibcode through the Scholar Sidekick API</h2>
       
-        <div id="idInputContainer">
-            <form>
+        <div action=" " id="idInputContainer">
+            <form id="formToAPI" >
                 <label for="id" id="idLabel">Enter your resource identifier here:</label>
                 <input type="text" name="id" id="idInput">
+
+                <input type="submit" name="submit" class="submit" value="Submit For Citation">
             </form>
+            <br>
         </div>
 
+        <div id="apiReturnArea">
+            <p id="placeholder">Your formatted citation will appear here.</p>
+        </div>
 
 
 

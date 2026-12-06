@@ -84,3 +84,19 @@ and the input spanning most of the container area */
     width: 85%;
     grid-area: input;
 }
+
+/* API page */
+#idInputContainer {
+    border: 2px solid;
+    margin: 1%;
+}
+
+#idInputContainer form {
+    padding: 1%;
+}
+
+#apiReturnArea {
+    border: 2px solid;
+    padding: 1%;
+    margin: 1%;
+}
