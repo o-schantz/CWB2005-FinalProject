@@ -66,9 +66,6 @@ form.addEventListener("submit", (e) => {
 
 // https://github.com/node-fetch/node-fetch/issues/1027
 //import fetch from "node-fetch"; //Getting a Cannot Find Module error -- not needed on Node 18+ and using v26.14.0
-const options = {
-    method: 'GET'
-};
 
 // Could use new Request(URL) with headers?
 const request = await fetch("https://scholar-sidekick.com/api/format", { //Wait for the fetch API to return a value from the endpoint URL
@@ -76,11 +73,16 @@ const request = await fetch("https://scholar-sidekick.com/api/format", { //Wait 
     headers: {
         "Content-Type": "application/json" //
     },
-    body: JSON.stringify({})
+    body: JSON.stringify({}) //built in JS object to convert JS object to JSON-formatted string
 });
 
 const returned = await request.json(); //Wait for value until request.json() contains data from API request
-console.log(returned);
+//console.log(returned); //Unable to verify due to script loading error
+
+
+//Format and output data
+
+
 
 //Placeholder to get class to work
 //Will ultimately export completed citation from API
