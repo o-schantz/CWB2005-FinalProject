@@ -70,6 +70,7 @@ const options = {
     method: 'GET'
 };
 
+// Could use new Request(URL) with headers?
 const request = await fetch("https://scholar-sidekick.com/api/format", { //Wait for the fetch API to return a value from the endpoint URL
     method: "POST",
     headers: {
