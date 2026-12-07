@@ -65,23 +65,21 @@ form.addEventListener("submit", (e) => {
 // https://www.scrapingbee.com/blog/a-javascript-developers-guide-to-curl/
 
 // https://github.com/node-fetch/node-fetch/issues/1027
-import fetch from "node-fetch"; 
+//import fetch from "node-fetch"; //Getting a Cannot Find Module error -- not needed on Node 18+ and using v26.14.0
 const options = {
     method: 'GET'
 };
 
-async function getResponse(){
-    const endpointURL = "https://scholar-sidekick.com/api/format"; //Reference variable for endpoint url
+const request = await fetch("https://scholar-sidekick.com/api/format", { //Wait for the fetch API to return a value from the endpoint URL
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json" //
+    },
+    body: JSON.stringify({})
+});
 
-    
-    try { // try to get data from the api
-         const response = await fetch(endpointURL, options); //await the API return
-    } catch (err) {
-        throw new CustomError('API query failure');
-    }
-}
-
-
+const returned = await request.json(); //Wait for value until request.json() contains data from API request
+console.log(returned);
 
 //Placeholder to get class to work
 //Will ultimately export completed citation from API
