@@ -6,7 +6,7 @@ var form = document.querySelector("#formToAPI");
 var submitBtn = document.querySelector(".submit");
 //Class for validation
 // https://stackoverflow.com/questions/783818/how-do-i-create-a-custom-error-in-javascript
-function CustomErrorcd(message) {
+function CustomError(message) {
     this.name = "CustomError";
     this.message = message || " "; //message or empty string
     var error = new Error(this.message); //Create a new variable within the function that creates an error with message
@@ -14,16 +14,6 @@ function CustomErrorcd(message) {
     this.stack = error.stack;
 }
 CustomError.prototype = Object.create(Error.prototype); //Create a new object using the prototype of CustomError to structure the object
-/*
-try {
-  throw new CustomError('foobar');
-}
-catch (e) {
-  console.log('name:', e.name);
-  console.log('message:', e.message);
-  console.log('stack:', e.stack);
-}
-*/
 //Await user input before evaluating data and sending to API
 // https://stackoverflow.com/questions/51374649/using-async-functions-to-await-user-input-from-onclick
 // Handler function to wait for some action until the user clicks the submit button
@@ -49,7 +39,7 @@ await waitListener (submitBtn, "click")
 form.addEventListener("submit", (e) => {
     e.preventDefault();
     const id = document.querySelector("#idInput");
-    //Getting error message that value property cannot be used on an HTML element?
+    //TypeScript handling to determine whether the field is empty -- needs different approach
     if (id.textContent === " ") {
         alert("ID field is empty. Please enter a value and click submit");
     }
@@ -61,16 +51,14 @@ form.addEventListener("submit", (e) => {
 // https://scholar-sidekick.com/docs
 // https://www.scrapingbee.com/blog/a-javascript-developers-guide-to-curl/
 // https://github.com/node-fetch/node-fetch/issues/1027
-import fetch from "node-fetch";
-const options = {
-    method: 'GET'
-};
-async function getResponse() {
-    const endpointURL = "https://scholar-sidekick.com/api/format"; //Reference variable for endpoint url
-    try { // try to get data from the api
-        const response = await fetch(endpointURL, options); //await the API return
-    }
-    catch (err) {
-        throw new CustomError('API query failure');
-    }
-}
+//import fetch from "node-fetch"; //Getting a Cannot Find Module error -- not needed on Node 18+ and using v26.14.0
+// Could use new Request(URL) with headers?
+const request = await fetch("https://scholar-sidekick.com/api/format", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json" //
+    },
+    body: JSON.stringify({}) //built in JS object to convert JS object to JSON-formatted string
+});
+const returned = await request.json(); //Wait for value until request.json() contains data from API request
+export {};
