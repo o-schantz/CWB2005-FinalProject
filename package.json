@@ -1,0 +1,27 @@
+{
+  "name": "cwb2005_finalproject_togithub",
+  "version": "1.0.0",
+  "description": "Course project for CWB2005",
+  "homepage": "https://github.com/o-schantz/CWB2005-FinalProject#readme",
+  "bugs": {
+    "url": "https://github.com/o-schantz/CWB2005-FinalProject/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/o-schantz/CWB2005-FinalProject.git"
+  },
+  "license": "ISC",
+  "author": "\"Oliver Schantz <oschantz@student.cccs.edu>",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}

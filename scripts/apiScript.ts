@@ -2,13 +2,16 @@ console.log("hello world");
 
 // https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript
 
+
+//https://code.visualstudio.com/docs/typescript/typescript-transpiling -- run npx tsc from directory holding tsconfig.json
+
 // Global namespace 
 var form = document.querySelector("#formToAPI");
 var submitBtn = document.querySelector(".submit");
 
 //Class for validation
 // https://stackoverflow.com/questions/783818/how-do-i-create-a-custom-error-in-javascript
-function CustomError(message){
+function CustomError (message: string){
     this.name = "CustomError";
     this.message = message || " "; //message or empty string
     var error = new Error(this.message); //Create a new variable within the function that creates an error with message
@@ -17,16 +20,6 @@ function CustomError(message){
 }
 CustomError.prototype = Object.create(Error.prototype); //Create a new object using the prototype of CustomError to structure the object
 
-/*
-try {
-  throw new CustomError('foobar');
-}
-catch (e) {
-  console.log('name:', e.name);
-  console.log('message:', e.message);
-  console.log('stack:', e.stack);
-}
-*/
 
 //Await user input before evaluating data and sending to API
 
@@ -59,30 +52,35 @@ form.addEventListener("submit", (e) => {
     
     const id = document.querySelector("#idInput");
 
-    //Getting error message that value property cannot be used on an HTML element?
+    //TypeScript handling to determine whether the field is empty -- needs different approach
     if (id.textContent === " ") {
         alert ("ID field is empty. Please enter a value and click submit");
     } else {
-        alert ("This form has been successfully submitted");
+        alert ("This form has been successfully submitted"); //Structured for testing
     }
 })
 
 //Set up API integration
-// https://scholar-sidekick.com/docs#pricing
-const endpointURL = new URL("https://scholar-sidekick.com/api/format");
+// https://scholar-sidekick.com/docs
+// https://www.scrapingbee.com/blog/a-javascript-developers-guide-to-curl/
+
+// https://github.com/node-fetch/node-fetch/issues/1027
+import fetch from "node-fetch"; 
 const options = {
     method: 'GET'
 };
 
 async function getResponse(){
-    try {
+    const endpointURL = "https://scholar-sidekick.com/api/format"; //Reference variable for endpoint url
+
+    
+    try { // try to get data from the api
          const response = await fetch(endpointURL, options); //await the API return
     } catch (err) {
         throw new CustomError('API query failure');
     }
 }
 
-// Unclear what API return .json is called
 
 
 //Placeholder to get class to work

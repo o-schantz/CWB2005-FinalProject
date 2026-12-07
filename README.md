@@ -1,4 +1,4 @@
-Updated: 
+Updated: 12/6/2026
 # Project Title
 Course project for CWB2005X00 Client-Side Scripting <br>
 Bibber: Chicago Manual of Style citation generator
@@ -11,7 +11,7 @@ Bibber is intended to be a citation generator for Chicago Manual of Style author
 + Cascading Style Sheets (CSS)
 + JavaScript
 + jQuery: Utilized through Content Delivery Network link in HTML body
-+ Node.js: JavaScript runtime environment
++ Node.js: JavaScript runtime environment with Node Package Manager
 + TypeScript: superset of JavaScript that add static typing and additional type annotations to JavaScript
 + Scholar Sidekick: Citation formatter API that converts resource identifers to a citation. No key required
 
@@ -27,8 +27,9 @@ Bibber is currently not fully functional. The necessary additions are:
 + Display: user input is currently stored but not relayed to the user
 + Styling: Add to more CSS for more pleasant user interface
 
+
 # Documentation
-+ Task board: [Jira board](      )
++ Task board: [Jira board](https://schantz-cwb2005-2026.atlassian.net/jira/software/projects/KAN/list?jql=project+%3D+KAN+ORDER+BY+cf%5B10019%5D+ASC&atlOrigin=eyJpIjoiYjc0MDEzMTVjMWFkNDljMDk5YzRhMGNjNWM1Yjc3NzUiLCJwIjoiaiJ9)
 + Development notes: [Miro board](https://miro.com/app/live-embed/uXjVEcLIueY=/?embedMode=view_only_without_ui&moveToViewport=-13935%2C-10383%2C23202%2C13418&embedId=488688253188)
-+ Project spec: [Google Doc - Project spec]( )
-+ See References page linked on index.html for referenced guides and forums
++ Project spec: [Google Doc - Project spec](https://docs.google.com/document/d/1N4BiSJx2FjaqrBXfBjgtERUqyIEaUX9P7c75YA77gjY/edit?usp=sharing)
++ See References page linked in the footer for referenced guides and forums. apiScript.js contains comments with referenced guides and forums. 

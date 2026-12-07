@@ -1,2 +1,76 @@
-"use strict";
 console.log("hello world");
+// https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_forms_through_JavaScript
+//https://code.visualstudio.com/docs/typescript/typescript-transpiling -- run npx tsc from directory holding tsconfig.json
+// Global namespace 
+var form = document.querySelector("#formToAPI");
+var submitBtn = document.querySelector(".submit");
+//Class for validation
+// https://stackoverflow.com/questions/783818/how-do-i-create-a-custom-error-in-javascript
+function CustomErrorcd(message) {
+    this.name = "CustomError";
+    this.message = message || " "; //message or empty string
+    var error = new Error(this.message); //Create a new variable within the function that creates an error with message
+    error.name = this.name; //name of the error var is the name value of parameter
+    this.stack = error.stack;
+}
+CustomError.prototype = Object.create(Error.prototype); //Create a new object using the prototype of CustomError to structure the object
+/*
+try {
+  throw new CustomError('foobar');
+}
+catch (e) {
+  console.log('name:', e.name);
+  console.log('message:', e.message);
+  console.log('stack:', e.stack);
+}
+*/
+//Await user input before evaluating data and sending to API
+// https://stackoverflow.com/questions/51374649/using-async-functions-to-await-user-input-from-onclick
+// Handler function to wait for some action until the user clicks the submit button
+/*
+async function waitListener(element, listenerName) {
+    return new Promise(function (resolve, reject) {
+        var listener = event => {
+            element.removeEventListener(listenerName, listener); //Removes event listener previous registered with addEventListener
+            resolve(event);
+        };
+    //Add event listener after removal
+    element.addEventListener(listenerName, listener);
+    });
+}
+
+await waitListener (submitBtn, "click")
+.then(e=>{
+    console.log("After wait listener");
+});
+*/
+// https://www.freecodecamp.org/news/how-to-submit-a-form-with-javascript/
+//Intake data from form
+form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = document.querySelector("#idInput");
+    //Getting error message that value property cannot be used on an HTML element?
+    if (id.textContent === " ") {
+        alert("ID field is empty. Please enter a value and click submit");
+    }
+    else {
+        alert("This form has been successfully submitted"); //Structured for testing
+    }
+});
+//Set up API integration
+// https://scholar-sidekick.com/docs
+// https://www.scrapingbee.com/blog/a-javascript-developers-guide-to-curl/
+// https://github.com/node-fetch/node-fetch/issues/1027
+import fetch from "node-fetch";
+const options = {
+    method: 'GET'
+};
+async function getResponse() {
+    const endpointURL = "https://scholar-sidekick.com/api/format"; //Reference variable for endpoint url
+    try { // try to get data from the api
+        const response = await fetch(endpointURL, options); //await the API return
+    }
+    catch (err) {
+        throw new CustomError('API query failure');
+    }
+}
